@@ -1,0 +1,43 @@
+{
+  "name": "foodie-mern",
+  "version": "2.0.0",
+  "private": true,
+  "description": "Food ordering application built with MongoDB, Express, React and Node.js",
+  "main": "backend/server.js",
+  "scripts": {
+    "dev": "concurrently -k -n api,web -c yellow,cyan \"npm:dev:api\" \"npm:dev:web\"",
+    "dev:api": "node --watch backend/server.js",
+    "dev:web": "vite",
+    "build": "vite build",
+    "start": "node backend/server.js",
+    "admin:create": "node backend/utils/create-admin.js",
+    "admin:reset": "node backend/utils/reset-admin.js",
+    "admin:check": "node backend/utils/check-admin.js",
+    "seed": "node backend/utils/seed.js",
+    "smoke": "node backend/utils/smoke.js",
+    "verify:flow": "node backend/utils/verify-flow.js"
+  },
+  "engines": { "node": ">=20" },
+  "dependencies": {
+    "axios": "^1.7.9",
+    "bcryptjs": "^2.4.3",
+    "cors": "^2.8.5",
+    "dotenv": "^16.4.7",
+    "express": "^4.21.2",
+    "express-rate-limit": "^7.5.0",
+    "helmet": "^8.0.0",
+    "jsonwebtoken": "^9.0.2",
+    "mongoose": "^8.9.5",
+    "react": "^18.3.1",
+    "react-dom": "^18.3.1",
+    "react-router-dom": "^6.28.1"
+  },
+  "devDependencies": {
+    "@vitejs/plugin-react": "^4.3.4",
+    "autoprefixer": "^10.4.20",
+    "concurrently": "^9.1.2",
+    "postcss": "^8.4.49",
+    "tailwindcss": "^3.4.17",
+    "vite": "^5.4.11"
+  }
+}
